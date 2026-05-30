@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>แบบฟอร์มส่งงานต่อกะ – วิศวกรรม</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap');
+
+  :root {
+    --primary: #1a3a5c;
+    --accent: #f0a500;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d0dae6;
+    --text: #1e2a38;
+    --muted: #6b7d91;
+    --danger: #e74c3c;
+    --section-bg: #eaf0f8;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(26,58,92,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 18px 20px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  header h1 { font-size: 17px; font-weight: 700; }
+  header p  { font-size: 12px; opacity: .7; margin-top: 2px; }
+
+  .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+
+  .section {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .section-body { padding: 14px 16px; }
+
+  /* ── field label ── */
+  .lbl {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-bottom: 7px;
+  }
+  .field { margin-bottom: 14px; }
+
+  /* ── button-group (replaces radio + select) ── */
+  .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .opt-btn {
+    padding: 9px 15px;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all .15s;
+    line-height: 1.3;
+  }
+  .opt-btn.on-blue {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+  .opt-btn.on-amber {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .opt-btn.on-green {
+    border-color: #27ae60;
+    background: #27ae60;
+    color: #fff;
+  }
+  /* status buttons — smaller */
+  .stat-btn {
+    padding: 7px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    background: var(--bg);
+    color: var(--muted);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all .15s;
+  }
+  .stat-btn.on-blue  { border-color: var(--primary); background: var(--primary); color: #fff; }
+  .stat-btn.on-green { border-color: #27ae60; background: #27ae60; color: #fff; }
+  .stat-btn.on-amber { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .stat-btn.on-red   { border-color: #e74c3c; background: #e74c3c; color: #fff; }
+
+  /* ── date scroller ── */
+  .date-row { display: flex; gap: 10px; }
+  .date-col { flex: 1; text-align: center; }
+  .date-col .col-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
+  .date-scroller { display: flex; align-items: center; gap: 4px; }
+  .arr-btn {
+    width: 36px; height: 36px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-tap-highlight-color: transparent;
+    flex-shrink: 0;
+  }
+  .date-val {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 4px;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    min-width: 40px;
+    color: var(--text);
+  }
+
+  /* ── text inputs / textarea ── */
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    -webkit-appearance: none;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+  }
+  textarea { resize: vertical; min-height: 68px; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* ── repeating item cards ── */
+  .item-card {
+    background: var(--section-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 12px 12px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .item-num {
+    position: absolute;
+    top: -9px; left: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px; font-weight: 700;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .del-btn {
+    position: absolute;
+    top: 6px; right: 8px;
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+    line-height: 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .add-btn {
+    width: 100%;
+    padding: 11px;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: none;
+    color: var(--primary);
+    font-family: 'Sarabun', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── action bar ── */
+  .action-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    padding: 10px 14px;
+    background: #fff;
+    box-shadow: 0 -2px 14px rgba(0,0,0,0.13);
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+  }
+  .btn-share {
+    flex: 1;
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-copy { background: var(--primary); color: #fff; }
+  .btn-line  { background: #06c755;       color: #fff; }
+
+  /* ── toast ── */
+  .toast {
+    position: fixed;
+    top: 75px; left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background: #1e2a38;
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13.5px;
+    opacity: 0;
+    transition: all .3s;
+    pointer-events: none;
+    z-index: 200;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ── staff panel (hidden until dept chosen) ── */
+  #staff-field { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚙️ แบบฟอร์มส่งงานต่อกะ</h1>
+  <p>วิศวกรรม – Engineering Shift Handover</p>
+</header>
+
+<div class="container">
+
+  <!-- ── Section 1: ข้อมูลทั่วไป ── -->
+  <div class="section">
+    <div class="section-header">📋 1. ข้อมูลทั่วไป (General Information)</div>
+    <div class="section-body">
+
+      <!-- วันที่ -->
+      <div class="field">
+        <span class="lbl">วันที่ (Date)</span>
+        <div class="date-row">
+          <div class="date-col">
+            <div class="col-lbl">วัน</div>
+            <div class="date-scroller">
+              <button class="arr-btn" onclick="adj('d',-1)">‹</button>
+              <div class="date-val" id="dv">1</div>
+              <button class="arr-btn" onclick="adj('d',1)">›</button>
+            </div>
+          </div>
+          <div class="date-col">
+            <div class="col-lbl">เดือน</div>
+            <div class="date-scroller">
+              <button class="arr-btn" onclick="adj('m',-1)">‹</button>
+              <div class="date-val" id="mv">ม.ค.</div>
+              <button class="arr-btn" onclick="adj('m',1)">›</button>
+            </div>
+          </div>
+          <div class="date-col">
+            <div class="col-lbl">ปี พ.ศ.</div>
+            <div class="date-scroller">
+              <button class="arr-btn" onclick="adj('y',-1)">‹</button>
+              <div class="date-val" id="yv" style="font-size:12px">2568</div>
+              <button class="arr-btn" onclick="adj('y',1)">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- กะ -->
+      <div class="field">
+        <span class="lbl">กะ (Shift)</span>
+        <div class="btn-group">
+          <button class="opt-btn" id="s-day"   onclick="pickShift('กลางวัน',this)">☀️ กลางวัน</button>
+          <button class="opt-btn" id="s-night" onclick="pickShift('กลางคืน',this)">🌙 กลางคืน</button>
+        </div>
+      </div>
+
+      <!-- แผนก -->
+      <div class="field">
+        <span class="lbl">แผนก / หน่วยงาน (Dept)</span>
+        <div class="btn-group" id="dept-grp">
+          <button class="opt-btn" onclick="pickDept('ไฟฟ้า',this)">⚡ ไฟฟ้า</button>
+          <button class="opt-btn" onclick="pickDept('เครื่องกลส่วนกลาง',this)">🔧 เครื่องกลส่วนกลาง</button>
+          <button class="opt-btn" onclick="pickDept('เครื่องกล(สร้างโครง)',this)">🏗️ สร้างโครง</button>
+          <button class="opt-btn" onclick="pickDept('เครื่องกล(เตานึ่งยาง)',this)">🏭 เตานึ่งยาง</button>
+          <button class="opt-btn" onclick="pickDept('Facility',this)">🏢 Facility</button>
+        </div>
+      </div>
+
+      <!-- ผู้ส่งกะ -->
+      <div class="field" id="staff-field">
+        <span class="lbl">ผู้ส่งกะ (Outgoing Technician)</span>
+        <div class="btn-group" id="staff-grp"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Section 2: สรุปงานส่งต่อกะ ── -->
+  <div class="section">
+    <div class="section-header">📝 2. สรุปงานส่งต่อกะ (Handover Summary)</div>
+    <div class="section-body">
+      <div id="faults-container"></div>
+      <button class="add-btn" onclick="addFault()">+ เพิ่มรายการ</button>
+    </div>
+  </div>
+
+  <!-- ── Section 3: งานที่ได้รับมอบหมาย ── -->
+  <div class="section">
+    <div class="section-header">🌙 3. งานที่ได้รับมอบหมาย (Work Assignments)</div>
+    <div class="section-body">
+      <div id="tasks-container"></div>
+      <button class="add-btn" onclick="addTask()">+ เพิ่มรายการ</button>
+    </div>
+  </div>
+
+  <!-- ── Section 4: อะไหล่ ── -->
+  <div class="section">
+    <div class="section-header">🔩 4. อะไหล่ที่ใช้ / ต้องเบิก (Spare Parts)</div>
+    <div class="section-body">
+      <div id="parts-container"></div>
+      <button class="add-btn" onclick="addPart()">+ เพิ่มรายการ</button>
+    </div>
+  </div>
+
+  <div style="height:20px"></div>
+</div>
+
+<!-- Action bar -->
+<div class="action-bar">
+  <button class="btn-share btn-copy" onclick="doCopy()">📋 คัดลอกข้อความ</button>
+  <button class="btn-share btn-line" onclick="doLine()">💬 ส่งไลน์</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ── Date scroller ── */
+const TH_MON = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const now = new Date();
+const DS = { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear() + 543 };
+
+function renderDate() {
+  document.getElementById('dv').textContent = DS.d;
+  document.getElementById('mv').textContent = TH_MON[DS.m - 1];
+  document.getElementById('yv').textContent = DS.y;
+}
+function adj(p, v) {
+  if (p === 'd') { DS.d += v; if (DS.d < 1) DS.d = 31; if (DS.d > 31) DS.d = 1; }
+  if (p === 'm') { DS.m += v; if (DS.m < 1) DS.m = 12; if (DS.m > 12) DS.m = 1; }
+  if (p === 'y') { DS.y += v; }
+  renderDate();
+}
+renderDate();
+
+/* ── Staff data ── */
+const DEPT_STAFF = {
+  'ไฟฟ้า': ['นายสัจจาพันธ์ ทุนโคกกรวด','นายภูมิพิพัฒน์ มีคุณ','นายสำราญ สายเพ็ชร','นายเจนณรงค์ มากประยูร','นายกำพล ณ น่าน','นายรัฏฐกรณ์ ลมดี','นายวันชัย เคนรัง'],
+  'เครื่องกลส่วนกลาง': ['นายอุรุพงศ์ ขาวเขียว','นายวีระศักดิ์ รุ่งเรือง','นายวัฒนา เจริญทอง','นายพีระวุฒิ สัพท์เสนาะ','นายธนสาร หลักชัย','นายศราวุฒิ พึ่งเกษม','นายพรชัย เพ็งศรี','เจษฎา ดวงมาศ'],
+  'เครื่องกล(สร้างโครง)': ['นายนิโรจน์ พันธ์ศรี','นายณัฏฐนันท์ โพธิขวัญ','นายทศนัย พันธุบุศย์','นายประมวลทรัพย์ แซ่อุ้ย','นายประจวบ โยนอก','นายจันทกร โคตา','นายนที เปียเจีย','นายสายฝน พงษ์ภักดี','นายรณธิชัย ภาคภูมิ','นายอาณัติ เขตขุม','นายพรชัย พินพงษ์','นายสลักชัย ภู่สวัสดิ์','นายจักรกฤษ พิมแพง','นายณภัทร ศรีพรมมา','นายจักรินทร์ นามประยูร','นายวิเชียร วิหคทอง','นางสาวดวงพร อินทร์พิทักษ์'],
+  'เครื่องกล(เตานึ่งยาง)': ['นายนิโรจน์ พันธ์ศรี','นายณัฏฐนันท์ โพธิขวัญ','นายทศนัย พันธุบุศย์','นายประมวลทรัพย์ แซ่อุ้ย','นายประจวบ โยนอก','นายจันทกร โคตา','นายนที เปียเจีย','นายสายฝน พงษ์ภักดี','นายรณธิชัย ภาคภูมิ','นายอาณัติ เขตขุม','นายพรชัย พินพงษ์','นายสลักชัย ภู่สวัสดิ์','นายจักรกฤษ พิมแพง','นายณภัทร ศรีพรมมา','นายจักรินทร์ นามประยูร','นายวิเชียร วิหคทอง','นางสาวดวงพร อินทร์พิทักษ์'],
+  'Facility': ['นายสามารถ เสริมจบก','นายสาโรจน์ คำผุด','นายเกียงไกร ทองแปรง','นายจักรกฤษณ์ เนาวนิตย์','นายราเมศร นาคาพงษ์','นายศักดา ถนอมวงษ์','Mr.Kim Koeurn']
+};
+
+/* ── State ── */
+var selShift = '', selDept = '', selStaff = '';
+
+/* ── Shift picker ── */
+function pickShift(v, btn) {
+  selShift = v;
+  document.querySelectorAll('#s-day,#s-night').forEach(function(b){ b.classList.remove('on-blue'); });
+  btn.classList.add('on-blue');
+}
+
+/* ── Dept picker ── */
+function pickDept(v, btn) {
+  selDept = v; selStaff = '';
+  document.querySelectorAll('#dept-grp .opt-btn').forEach(function(b){ b.classList.remove('on-amber'); });
+  btn.classList.add('on-amber');
+  var grp = document.getElementById('staff-grp');
+  grp.innerHTML = '';
+  var names = DEPT_STAFF[v] || [];
+  names.forEach(function(name) {
+    var b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = name;
+    b.onclick = function() { pickStaff(name, b); };
+    grp.appendChild(b);
+  });
+  document.getElementById('staff-field').style.display = 'block';
+}
+
+/* ── Staff picker ── */
+function pickStaff(name, btn) {
+  selStaff = name;
+  document.querySelectorAll('#staff-grp .opt-btn').forEach(function(b){ b.classList.remove('on-green'); });
+  btn.classList.add('on-green');
+}
+
+/* ── Status button groups ── */
+var FAULT_STAT = [
+  {label:'กำลังดำเนินการ', cls:'on-amber'},
+  {label:'แก้ไขแล้ว',      cls:'on-green'},
+  {label:'รอชิ้นส่วน',     cls:'on-red'},
+  {label:'ส่งต่อกะถัดไป', cls:'on-blue'}
+];
+var TASK_STAT = [
+  {label:'เสร็จสมบูรณ์',    cls:'on-green'},
+  {label:'กำลังดำเนินการ',  cls:'on-amber'},
+  {label:'ยังไม่เริ่ม',     cls:'on-blue'},
+  {label:'ส่งต่อกะถัดไป',  cls:'on-red'}
+];
+var STOCK_STAT = [
+  {label:'เพียงพอ',       cls:'on-green'},
+  {label:'ใกล้หมด',      cls:'on-amber'},
+  {label:'หมด/ต้องเบิก', cls:'on-red'}
+];
+
+function makeStatGroup(list, groupId) {
+  var html = '<div class="btn-group" id="' + groupId + '">';
+  list.forEach(function(s, i) {
+    var active = i === 0 ? (' ' + s.cls) : '';
+    html += '<button class="stat-btn' + active + '" data-cls="' + s.cls + '" onclick="pickStat(\'' + groupId + '\',this)">' + s.label + '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+function pickStat(groupId, btn) {
+  var cls = btn.getAttribute('data-cls');
+  document.querySelectorAll('#' + groupId + ' .stat-btn').forEach(function(b){
+    b.classList.remove('on-blue','on-green','on-amber','on-red');
+  });
+  btn.classList.add(cls);
+}
+function getStatVal(groupId) {
+  var a = document.querySelector('#' + groupId + ' .stat-btn.on-blue,#' + groupId + ' .stat-btn.on-green,#' + groupId + ' .stat-btn.on-amber,#' + groupId + ' .stat-btn.on-red');
+  return a ? a.textContent : '';
+}
+
+/* ── Fault rows ── */
+var faultN = 0;
+function addFault() {
+  faultN++;
+  var n = faultN;
+  var d = document.createElement('div');
+  d.className = 'item-card'; d.id = 'fault-' + n;
+  d.innerHTML =
+    '<div class="item-num">' + n + '</div>' +
+    '<button class="del-btn" onclick="this.closest(\'.item-card\').remove()">✕</button>' +
+    '<div style="margin-top:10px">' +
+      '<div class="field"><span class="lbl">อาการ / ความผิดปกติ</span>' +
+        '<textarea id="fs-' + n + '" placeholder="อธิบายอาการ..."></textarea></div>' +
+      '<div class="field"><span class="lbl">การแก้ไขเบื้องต้น</span>' +
+        '<textarea id="fa-' + n + '" placeholder="สิ่งที่ได้ทำ..."></textarea></div>' +
+      '<div class="field"><span class="lbl">สถานะ</span>' +
+        makeStatGroup(FAULT_STAT, 'fsg-' + n) + '</div>' +
+    '</div>';
+  document.getElementById('faults-container').appendChild(d);
+}
+
+/* ── Task rows ── */
+var taskN = 0;
+function addTask() {
+  taskN++;
+  var n = taskN;
+  var d = document.createElement('div');
+  d.className = 'item-card'; d.id = 'task-' + n;
+  d.innerHTML =
+    '<div class="item-num">' + n + '</div>' +
+    '<button class="del-btn" onclick="this.closest(\'.item-card\').remove()">✕</button>' +
+    '<div style="margin-top:10px">' +
+      '<div class="field"><span class="lbl">รายละเอียดงาน</span>' +
+        '<textarea id="td-' + n + '" placeholder="งานที่มอบหมาย..."></textarea></div>' +
+      '<div class="field"><span class="lbl">ผลการดำเนินงาน</span>' +
+        '<textarea id="tr-' + n + '" placeholder="ผลที่ได้..."></textarea></div>' +
+      '<div class="field"><span class="lbl">สถานะ</span>' +
+        makeStatGroup(TASK_STAT, 'tsg-' + n) + '</div>' +
+    '</div>';
+  document.getElementById('tasks-container').appendChild(d);
+}
+
+/* ── Part rows ── */
+var partN = 0;
+function addPart() {
+  partN++;
+  var n = partN;
+  var d = document.createElement('div');
+  d.className = 'item-card'; d.id = 'part-' + n;
+  d.innerHTML =
+    '<div class="item-num">' + n + '</div>' +
+    '<button class="del-btn" onclick="this.closest(\'.item-card\').remove()">✕</button>' +
+    '<div style="margin-top:10px">' +
+      '<div class="row2" style="margin-bottom:10px">' +
+        '<div class="field" style="margin:0"><span class="lbl">ชื่ออะไหล่</span>' +
+          '<input type="text" id="pn-' + n + '" placeholder="ชื่ออะไหล่..."/></div>' +
+        '<div class="field" style="margin:0"><span class="lbl">Part No. / Code</span>' +
+          '<input type="text" id="pc-' + n + '" placeholder="รหัส..."/></div>' +
+      '</div>' +
+      '<div class="field"><span class="lbl">จำนวนที่ใช้</span>' +
+        '<input type="text" id="pu-' + n + '" placeholder="0"/></div>' +
+      '<div class="field"><span class="lbl">สถานะสต็อก</span>' +
+        makeStatGroup(STOCK_STAT, 'psg-' + n) + '</div>' +
+    '</div>';
+  document.getElementById('parts-container').appendChild(d);
+}
+
+/* ── Pre-populate ── */
+addFault(); addTask(); addPart();
+
+/* ── Build summary text ── */
+function buildText() {
+  var lines = [];
+  lines.push('⚙️ แบบฟอร์มส่งงานต่อกะ – วิศวกรรม');
+  lines.push('📅 วันที่: ' + DS.d + ' ' + TH_MON[DS.m-1] + ' ' + DS.y +
+             '   กะ: ' + (selShift || '___') +
+             '   แผนก: ' + (selDept || '___'));
+  lines.push('👤 ผู้ส่งกะ: ' + (selStaff || '___'));
+  lines.push('');
+
+  var fc = document.querySelectorAll('[id^="fault-"]');
+  if (fc.length) {
+    lines.push('━━━ 📝 สรุปงานส่งต่อกะ ━━━');
+    fc.forEach(function(r, i) {
+      var n = r.id.split('-')[1];
+      var sy = (document.getElementById('fs-'+n)||{}).value || '';
+      var ac = (document.getElementById('fa-'+n)||{}).value || '';
+      sy = sy.trim(); ac = ac.trim();
+      var st = getStatVal('fsg-'+n);
+      if (sy || ac) {
+        lines.push((i+1) + '. อาการ: ' + (sy||'-'));
+        lines.push('   แก้ไข: ' + (ac||'-') + '  [' + st + ']');
+      }
+    });
+    lines.push('');
+  }
+
+  var tc = document.querySelectorAll('[id^="task-"]');
+  if (tc.length) {
+    lines.push('━━━ 🌙 งานที่ได้รับมอบหมาย ━━━');
+    tc.forEach(function(r, i) {
+      var n = r.id.split('-')[1];
+      var de = ((document.getElementById('td-'+n)||{}).value||'').trim();
+      var re = ((document.getElementById('tr-'+n)||{}).value||'').trim();
+      var st = getStatVal('tsg-'+n);
+      if (de || re) {
+        lines.push((i+1) + '. งาน: ' + (de||'-'));
+        lines.push('   ผล: ' + (re||'-') + '  [' + st + ']');
+      }
+    });
+    lines.push('');
+  }
+
+  var pc = document.querySelectorAll('[id^="part-"]');
+  if (pc.length) {
+    lines.push('━━━ 🔩 อะไหล่ที่ใช้ / ต้องเบิก ━━━');
+    pc.forEach(function(r, i) {
+      var n = r.id.split('-')[1];
+      var nm = ((document.getElementById('pn-'+n)||{}).value||'').trim();
+      var co = ((document.getElementById('pc-'+n)||{}).value||'').trim();
+      var us = ((document.getElementById('pu-'+n)||{}).value||'').trim();
+      var st = getStatVal('psg-'+n);
+      if (nm) {
+        lines.push((i+1) + '. ' + nm + ' (' + (co||'-') + ') ใช้: ' + (us||'0') + ' [' + st + ']');
+      }
+    });
+  }
+  return lines.join('\n');
+}
+
+/* ── Copy ── */
+function doCopy() {
+  var txt = buildText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      showToast('✅ คัดลอกแล้ว! วางในไลน์ได้เลย');
+    }).catch(function() { fallbackCopy(txt); });
+  } else { fallbackCopy(txt); }
+}
+function fallbackCopy(txt) {
+  var ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+  document.body.appendChild(ta);
+  ta.focus(); ta.select();
+  try { document.execCommand('copy'); showToast('✅ คัดลอกแล้ว!'); }
+  catch(e) { showToast('⚠️ กรุณาคัดลอกด้วยตนเอง'); }
+  document.body.removeChild(ta);
+}
+
+/* ── LINE share ── */
+function doLine() {
+  var txt = buildText();
+  window.open('https://line.me/R/msg/text/?' + encodeURIComponent(txt), '_blank');
+}
+
+/* ── Toast ── */
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2800);
+}
+</script>
+</body>
+</html>
